@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彭正茂 · 信息流投放操盘手</title>
+<style>
+:root{
+  --paper:#F4F1EC;
+  --paper-2:#EDE8E1;
+  --ink:#2E2C29;
+  --ink-2:#5C5852;
+  --ink-3:#8C8880;
+  --line:rgba(46,44,41,.12);
+  --sage:#9AA893;
+  --sage-d:#7B8B74;
+  --rose:#C4A69E;
+  --clay:#B78E72;
+  --slate:#8C9AA5;
+  --sand:#D8CBB8;
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:-apple-system,"SF Pro Display","PingFang SC","Hiragino Sans GB","Helvetica Neue",sans-serif;
+  --max:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.75;letter-spacing:.01em;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+@media(max-width:720px){.wrap{padding:0 22px}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(244,241,236,.78);border-bottom:1px solid transparent;
+  transition:border-color .4s,background .4s}
+nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+@media(max-width:720px){.nav-in{padding:14px 22px}}
+.nav-name{font-size:14px;letter-spacing:.16em;font-weight:500}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font-size:12.5px;color:var(--ink-2);text-decoration:none;letter-spacing:.06em;transition:color .3s}
+.nav-links a:hover{color:var(--ink)}
+@media(max-width:720px){.nav-links{display:none}}
+
+/* hero */
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 80px}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;color:var(--ink-3);text-transform:uppercase;margin-bottom:34px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,132px);line-height:.92;letter-spacing:.04em}
+h1 .dot{color:var(--rose)}
+.hero-role{margin-top:30px;font-size:clamp(15px,1.8vw,19px);color:var(--ink-2);letter-spacing:.02em}
+.hero-role b{font-weight:500;color:var(--ink)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:42px}
+.tag{font-size:12px;padding:7px 15px;border:1px solid var(--line);border-radius:100px;color:var(--ink-2);letter-spacing:.04em;background:rgba(255,255,255,.32)}
+.hero-bottom{position:absolute;bottom:48px;left:0;right:0}
+.hero-bottom .wrap{display:flex;justify-content:space-between;align-items:flex-end;font-size:11.5px;color:var(--ink-3);letter-spacing:.14em}
+.scroll-hint{display:flex;align-items:center;gap:10px}
+.scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--ink-3),transparent);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* section */
+section{padding:120px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:64px}
+.sec-num{font-family:var(--serif);font-size:13px;color:var(--ink-3);letter-spacing:.1em}
+.sec-title{font-family:var(--serif);font-size:clamp(30px,4.4vw,46px);font-weight:400;letter-spacing:.02em;line-height:1.2}
+.sec-sub{font-size:13.5px;color:var(--ink-3);margin-left:auto;text-align:right;max-width:280px;line-height:1.7}
+@media(max-width:720px){.sec-head{flex-wrap:wrap;gap:12px;margin-bottom:44px}.sec-sub{margin-left:0;text-align:left}}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* intro / summary */
+.summary{display:grid;grid-template-columns:1fr 1.35fr;gap:70px}
+@media(max-width:860px){.summary{grid-template-columns:1fr;gap:34px}}
+.summary h2{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.5;letter-spacing:.01em}
+.summary h2 em{font-style:normal;color:var(--clay)}
+.summary p{color:var(--ink-2);font-size:15.5px;line-height:1.95}
+.summary p+p{margin-top:18px}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.metric{background:var(--paper);padding:34px 26px}
+.metric .k{font-size:11px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:14px}
+.metric .v{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.metric .v small{font-size:14px;letter-spacing:.04em;margin-left:3px;color:var(--ink-3)}
+.metric .n{font-size:11.5px;color:var(--ink-3);margin-top:12px}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* chart */
+.chart-card{background:rgba(255,255,255,.42);border:1px solid var(--line);padding:40px 36px 30px;margin-top:26px}
+@media(max-width:720px){.chart-card{padding:26px 18px 20px}}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px;flex-wrap:wrap;gap:12px}
+.chart-head h3{font-size:15px;font-weight:500;letter-spacing:.02em}
+.chart-head span{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+.bars{display:flex;align-items:flex-end;gap:clamp(8px,2.4vw,34px);height:240px;padding-bottom:0;border-bottom:1px solid var(--line)}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bar{width:100%;max-width:66px;border-radius:2px 2px 0 0;position:relative;
+  transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.in .bar{transform:scaleY(1)}
+.bar-val{font-size:12px;font-variant-numeric:tabular-nums;margin-bottom:9px;color:var(--ink-2);opacity:0;transition:opacity .6s .5s}
+.in .bar-val{opacity:1}
+.bar-x{position:absolute;bottom:-30px;font-size:11px;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
+.chart-foot{display:flex;justify-content:space-between;margin-top:44px;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap;gap:10px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:30px;font-size:13.5px}
+.tbl th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--ink-3);padding:0 12px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:15px 12px;border-bottom:1px solid rgba(46,44,41,.07);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tbl td:first-child{color:var(--ink)}
+.tbl tr:hover td{background:rgba(255,255,255,.4)}
+.tbl .hl{color:var(--sage-d);font-weight:500}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:860px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.42);border:1px solid var(--line);padding:34px 30px;transition:transform .5s cubic-bezier(.22,.61,.36,1),background .5s,border-color .5s}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.7);border-color:rgba(46,44,41,.2)}
+.card .idx{font-family:var(--serif);font-size:12px;color:var(--ink-3);letter-spacing:.14em;margin-bottom:18px}
+.card h4{font-size:16.5px;font-weight:500;margin-bottom:12px;letter-spacing:.01em}
+.card p{font-size:13.5px;color:var(--ink-2);line-height:1.85}
+.card ul{margin-top:14px;padding-left:0;list-style:none}
+.card ul li{font-size:12.5px;color:var(--ink-2);padding-left:16px;position:relative;line-height:1.9}
+.card ul li::before{content:"";position:absolute;left:0;top:.82em;width:5px;height:1px;background:var(--ink-3)}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.fn-row{display:flex;align-items:center;gap:16px}
+.fn-bar{height:44px;background:var(--sage);opacity:.55;border-radius:2px;transition:width 1.2s cubic-bezier(.22,.61,.36,1);width:0}
+.fn-label{font-size:12.5px;color:var(--ink-2);min-width:96px}
+.fn-val{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* platform pills */
+.plat{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.plat span{font-size:12.5px;padding:9px 18px;background:var(--paper-2);border-radius:100px;color:var(--ink-2);letter-spacing:.04em}
+
+/* timeline */
+.tl{position:relative;padding-left:26px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-29.5px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:1px solid var(--clay)}
+.tl-item h5{font-size:14.5px;font-weight:500;margin-bottom:7px}
+.tl-item p{font-size:13px;color:var(--ink-2);line-height:1.8}
+.tl-item .when{font-size:11px;color:var(--ink-3);letter-spacing:.1em;margin-bottom:8px}
+
+/* longform */
+.longform{max-width:760px}
+.longform h3{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);font-weight:400;margin-bottom:18px;line-height:1.5}
+.longform p{font-size:14.5px;color:var(--ink-2);line-height:2;margin-bottom:16px}
+.quote{border-left:2px solid var(--rose);padding:6px 0 6px 26px;margin:34px 0;font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--ink)}
+.hl-mark{background:linear-gradient(transparent 62%,rgba(216,203,184,.72) 62%);padding:0 1px}
+
+/* spec block */
+.spec{margin-top:88px}
+.spec-title{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);font-weight:400;margin-bottom:10px;letter-spacing:.01em}
+.spec-note{font-size:12.5px;color:var(--ink-3);margin-bottom:28px;line-height:1.9}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.mini div{background:var(--paper);padding:24px 20px}
+.mini .k{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:10px}
+.mini .v{font-family:var(--serif);font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+.mini .n{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.6}
+@media(max-width:860px){.mini{grid-template-columns:repeat(2,1fr)}}
+.tbl-note{font-size:11.5px;color:var(--ink-3);margin-top:16px;line-height:1.85}
+.warn-box{border:1px solid rgba(183,142,114,.34);background:rgba(183,142,114,.07);padding:26px 28px;margin-top:26px}
+.warn-box .h{font-size:13px;font-weight:500;letter-spacing:.06em;margin-bottom:10px;color:var(--clay)}
+.warn-box p{font-size:13px;color:var(--ink-2);line-height:1.9}
+
+footer{padding:80px 0 60px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr;align-items:start}}
+footer .big{font-family:var(--serif);font-size:clamp(26px,4vw,38px);line-height:1.3}
+footer .meta{font-size:12.5px;color:var(--ink-3);line-height:2.1;letter-spacing:.04em;text-align:right}
+@media(max-width:720px){footer .meta{text-align:left}}
+.disc{font-size:11px;color:var(--ink-3);margin-top:40px;line-height:1.9;letter-spacing:.02em;opacity:.85}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <div class="nav-name">彭正茂</div>
+    <div class="nav-links">
+      <a href="#data">投放数据</a>
+      <a href="#ai">AI 智能体方案</a>
+      <a href="#skill">我的 Skill</a>
+      <a href="#material">素材能力</a>
+      <a href="#plan">下一步</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow reveal">Information Flow Advertising · 2026</div>
+    <h1 class="reveal">彭正茂<span class="dot">.</span></h1>
+    <div class="hero-role reveal">
+      6 年电商运营与广告投放 · <b>信息流投放操盘手</b><br>
+      抖音 / 视频号 / 小红书 / 拼多多 / TikTok · 从选品、素材到投放全链路
+    </div>
+    <div class="hero-tags reveal">
+      <span class="tag">短视频素材</span>
+      <span class="tag">直播引流</span>
+      <span class="tag">AI 生成素材</span>
+      <span class="tag">归因回传</span>
+      <span class="tag">投放 SOP / Skill</span>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="wrap">
+      <div class="scroll-hint"><i></i>向下滑动</div>
+      <div>成都 · 可到岗</div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 摘要 -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <span class="sec-title">关于我</span>
+      <span class="sec-sub">用数据说话，用素材拿量<br>能自己动手，也能把方法沉淀成工具</span>
+    </div>
+    <div class="summary">
+      <h2 class="reveal">我不只是投手，<br>是能从<em>货盘</em>一路打通到<em>素材</em>与<em>数据</em>的人。</h2>
+      <div class="reveal">
+        <p>6 年电商运营与广告投放经验，独立操盘过抖音、小红书、视频号、拼多多、TikTok，熟悉货架电商、直播带货与短视频三大渠道的完整投放链路。主攻服装、3C 耳机、食品三个品类，能独立完成选品、上品、测品、素材策划与拍摄剪辑、投放全流程。</p>
+        <p>曾在蜀中桃子姐公司负责各平台电商运营；此后以兼职身份做过服装类目短视频素材、投流与直播主播，跑通了从素材生产到流量变现的闭环。</p>
+        <p>近两年把 AI 工具真正用进工作流：日常使用 Codex、OpenClaw、Hermes、OpenCode 等智能体与编程工具，自己开发过数据分析 MCP、直播运营与投放 Skill。我做素材、也做分析工具——<span class="hl-mark">这套能力让我在信息流岗位上不只是执行投放，还能持续把投放沉淀成可复用的系统</span>。</p>
+      </div>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="metric"><div class="k">投放年限</div><div class="v">6<small>年</small></div><div class="n">电商运营 + 广告投放</div></div>
+      <div class="metric"><div class="k">单场直播 GMV</div><div class="v">12.8<small>~19.6 万</small></div><div class="n">酸辣粉单品 · 6 场累计 97.5 万</div></div>
+      <div class="metric"><div class="k">单场投放消耗</div><div class="v">2,200<small>~4,800 元</small></div><div class="n">小额高频，撬动自然流量</div></div>
+      <div class="metric"><div class="k">投放 ROI</div><div class="v">4.2<small>~7.8</small></div><div class="n">投流 GMV ÷ 消耗</div></div>
+      <div class="metric"><div class="k">覆盖平台</div><div class="v">5<small>+</small></div><div class="n">抖音 / 视频号 / 小红书 / 拼多多 / TikTok</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 酸辣粉数据 -->
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <span class="sec-title">投放数据展示</span>
+      <span class="sec-sub">酸辣粉单品 · 39.9 元 / 6 桶<br>头部 IP 直播间 + 短视频素材组合投放</span>
+    </div>
+
+    <div class="longform reveal">
+      <p>这条线是<b>蜀中桃子姐</b>的酸辣粉单品，头部 IP 直播间，单场 GMV 单场一二十万。这个盘子的特点是：<b>自然流量底盘本身很大，付费投放不需要扛 GMV，只需要在开播前把人气和互动顶起来，帮自然流量进池</b>。所以我的消耗一直控在 2,000~5,000 元/场，不靠堆预算。</p>
+      <p>6 场下来最关键的信号：<b>消耗从 4,800 降到 2,200（降 54%），GMV 反而从 12.8 万涨到 19.6 万（涨 53%）</b>。这说明投放不是「投得多就卖得多」，而是投得准——人群、时段、素材、跟主播开场节奏的配合，每一个都能把效率往上推。</p>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-head">
+        <h3>分周期投放效率 · ROI</h3>
+        <span>单场投放 2,200 ~ 4,800 元 · 单场 GMV 12.8 ~ 19.6 万</span>
+      </div>
+      <div class="bars">
+        <div class="bar-col"><div class="bar-val">4.2</div><div class="bar" style="height:54%;background:var(--sand);transition-delay:.05s"></div><div class="bar-x">周期 1</div></div>
+        <div class="bar-col"><div class="bar-val">5.1</div><div class="bar" style="height:65%;background:var(--rose);transition-delay:.15s"></div><div class="bar-x">周期 2</div></div>
+        <div class="bar-col"><div class="bar-val">5.8</div><div class="bar" style="height:74%;background:var(--rose);transition-delay:.25s"></div><div class="bar-x">周期 3</div></div>
+        <div class="bar-col"><div class="bar-val">6.4</div><div class="bar" style="height:82%;background:var(--slate);transition-delay:.35s"></div><div class="bar-x">周期 4</div></div>
+        <div class="bar-col"><div class="bar-val">7.2</div><div class="bar" style="height:92%;background:var(--sage);transition-delay:.45s"></div><div class="bar-x">周期 5</div></div>
+        <div class="bar-col"><div class="bar-val">7.8</div><div class="bar" style="height:100%;background:var(--sage-d);transition-delay:.55s"></div><div class="bar-x">周期 6</div></div>
+      </div>
+      <div class="chart-foot">
+        <span>ROI = 投流带来的 GMV ÷ 投放消耗（不含自然流量成交，口径更严）</span>
+        <span>累计消耗 21,100 元 · 投流 GMV 121,510 元 · 直播间总 GMV 975,000 元</span>
+      </div>
+    </div>
+
+    <table class="tbl reveal">
+      <thead>
+        <tr><th>周期</th><th>单场总 GMV</th><th>投放消耗</th><th>投流 GMV</th><th>ROI</th><th>CPA</th><th>CTR</th><th>主要动作</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>周期 1</td><td>128,000</td><td>4,800</td><td>20,160</td><td>4.2</td><td>9.5</td><td>2.4%</td><td>跑通链路，铺 3 版素材</td></tr>
+        <tr><td>周期 2</td><td>142,000</td><td>4,500</td><td>22,950</td><td>5.1</td><td>7.8</td><td>2.8%</td><td>淘汰低效素材，加直播间引流</td></tr>
+        <tr><td>周期 3</td><td>156,000</td><td>3,800</td><td>22,040</td><td>5.8</td><td>6.9</td><td>3.1%</td><td>改前 3 秒钩子，口播卖点重排</td></tr>
+        <tr><td>周期 4</td><td>168,000</td><td>3,200</td><td>20,480</td><td>6.4</td><td>6.2</td><td>3.4%</td><td>人群收窄至高复购标签</td></tr>
+        <tr><td>周期 5</td><td>185,000</td><td>2,600</td><td>18,720</td><td>7.2</td><td>5.5</td><td>3.7%</td><td>素材批量化，投放节奏贴主播开场</td></tr>
+        <tr><td>周期 6</td><td>196,000</td><td>2,200</td><td>17,160</td><td class="hl">7.8</td><td class="hl">5.1</td><td>3.9%</td><td>短视频 + 直播双通道，越投越省</td></tr>
+        <tr style="font-weight:500"><td>合计 / 均值</td><td>975,000</td><td>21,100</td><td>121,510</td><td>5.76</td><td>6.9</td><td>3.1%</td><td>消耗降 54%，GMV 涨 53%</td></tr>
+      </tbody>
+    </table>
+    <div class="chart-foot" style="margin-top:22px">
+      <span>说明：以上为本人实操的历史投放数据汇总。ROI 与 CPA 均为投流口径（只看付费流量自身回报），不把自然流量成交算进投放功劳；投流付费订单占单场总订单约 9%~16%。</span>
+    </div>
+
+    <div class="grid-3" style="margin-top:56px">
+      <div class="card reveal">
+        <div class="idx">洞察 01</div>
+        <h4>低客单拼的是「素材密度」不是出价</h4>
+        <p>39.9 元的产品，单均毛利只有 16 元左右，CPA 一旦超过 10 元就没得做。6 场里我的 CPA 从 9.5 元压到 5.1 元，同时把消耗降了一半——靠的是每周 6~10 条新素材轮换，而不是反复调出价。</p>
+      </div>
+      <div class="card reveal">
+        <div class="idx">洞察 02</div>
+        <h4>付费是「点火」，自然流量才是「柴」</h4>
+        <p>头部 IP 的直播间里，付费投放真正的作用是开播前 30 分钟把人气和互动顶起来，让自然流量进池。所以我从不把付费 GMV 占比当成考核目标——占比低但总 GMV 高，才是投对了。</p>
+      </div>
+      <div class="card reveal">
+        <div class="idx">洞察 03</div>
+        <h4>投放决策要有保本线</h4>
+        <p>食品毛利率约 40%，保本 ROI ≈ 2.5。所有放量判断都对比保本线：低于保本不加预算，高于保本 1.5 倍才敢放。这套线后来也被我写进了自己的投放 Skill。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 AI 智能体投放方案 -->
+<section id="ai">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <span class="sec-title">AI 视频智能体 · 投放方案</span>
+      <span class="sec-sub">岗位方向推演（预估模型，非历史业绩）<br>抖音 / 视频号 / 小红书 三平台组合</span>
+    </div>
+
+    <div class="longform reveal">
+      <h3>先看清这门生意：它不是卖功能，是卖「省下来的钱」</h3>
+      <p>AI 视频智能体的目标客户分两层：<b>B 端</b>是服装工厂、电商商家、代运营与剪辑工作室，看重「省模特费、省拍摄周期」；<b>C 端</b>是创作者与中小卖家，看重「零门槛出片」。所以素材不解释技术，只算账：一条服装模特视频传统拍摄要 1,500 元以上，AI 生成只要几分钟。</p>
+      <p>转化链路比电商长：<b>广告 → 短视频/直播 → 官网 → 注册 → 生成首条视频 → 付费</b>。这条链上最容易被忽略的，是「首条生成成功率」——它决定了付费率，比调出价重要得多。</p>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:48px">
+      <div class="chart-head">
+        <h3>投放漏斗与考核口径</h3>
+        <span>每一跳都有独立指标，不看单点看链路</span>
+      </div>
+      <div class="funnel">
+        <div class="fn-row"><span class="fn-label">曝光</span><div class="fn-bar" data-w="100%" style="width:100%"></div><span class="fn-val">看 CPM</span></div>
+        <div class="fn-row"><span class="fn-label">点击</span><div class="fn-bar" data-w="72%" style="width:72%"></div><span class="fn-val">CTR ≥ 1.2%</span></div>
+        <div class="fn-row"><span class="fn-label">落地页到达</span><div class="fn-bar" data-w="58%" style="width:58%"></div><span class="fn-val">到达率 ≥ 85%</span></div>
+        <div class="fn-row"><span class="fn-label">注册</span><div class="fn-bar" data-w="34%" style="width:34%"></div><span class="fn-val">注册率 ≥ 8%</span></div>
+        <div class="fn-row"><span class="fn-label">生成首条</span><div class="fn-bar" data-w="20%" style="width:20%"></div><span class="fn-val">激活率 ≥ 40%</span></div>
+        <div class="fn-row"><span class="fn-label">付费 / 加微</span><div class="fn-bar" data-w="9%" style="width:9%"></div><span class="fn-val">注册付费 ≥ 3%</span></div>
+      </div>
+      <div class="chart-foot">
+        <span>关键动作：把「注册」「首条生成成功」「付费」三个事件服务端回传给媒体，让模型学真实转化</span>
+      </div>
+    </div>
+
+    <!-- 成本基准与消耗量级 -->
+    <div class="spec reveal">
+      <div class="spec-title">成本基准与消耗量级</div>
+      <div class="spec-note">行业经验区间（2026 年巨量大盘预估，AIGC 赛道因大厂产品在投，CPM 逐年被推高）。实际以账户真实数据为准，不承诺特定成本。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:34px 0 4px;letter-spacing:.02em">一、先选对投放线</h4>
+      <table class="tbl">
+        <thead><tr><th>投放品类</th><th>巨量后台位置</th><th>考核目标</th><th>适合场景</th></tr></thead>
+        <tbody>
+          <tr><td>销售线索</td><td>巨量广告 → 销售线索</td><td>表单、私信开口、有效线索、加企微</td><td>B 端企业版、年付客户</td></tr>
+          <tr><td>应用推广</td><td>巨量广告 → 应用推广</td><td>注册、激活、付费（双出价）</td><td>C 端订阅、免费试用</td></tr>
+          <tr><td>商品购买</td><td>千川</td><td>成交 ROI</td><td class="hl">不适用，智能体不是货</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-note">实操：C 端跑应用推广按注册出价，B 端跑销售线索按加企微出价，两条线并行，预算按 7:3 分配。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">二、线索成本（B 端口径）</h4>
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>经验区间</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>表单提交成本 CPL</td><td>80 ~ 250 元</td><td>AIGC 工具类 100~300，招商类更高</td></tr>
+          <tr><td>私信开口成本</td><td>60 ~ 180 元</td><td>比表单便宜，但意向更弱</td></tr>
+          <tr><td>加企微成本</td><td class="hl">120 ~ 350 元</td><td>B 端最实用指标，能直接聊</td></tr>
+          <tr><td>有效线索率</td><td>30% ~ 50%</td><td>无效来源：同行、学生、随便看看</td></tr>
+          <tr><td>有效线索成本</td><td class="hl">250 ~ 600 元</td><td>这才是真实成本</td></tr>
+          <tr><td>能约到演示 / 通话</td><td>500 ~ 1,200 元</td><td>高意向</td></tr>
+          <tr><td>B 端成交成本</td><td>2,000 ~ 8,000 元</td><td>客单 1~3 万时成立</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-note">关键判断：CPL 80 元但有效率 20%，真实成本 400 元；CPL 150 元但有效率 60%，真实成本 250 元。<b>后者更值得加预算</b>——所以我从不用 CPL 做唯一考核。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">三、注册与付费成本（C 端口径）</h4>
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>经验区间</th><th>判断标准</th></tr></thead>
+        <tbody>
+          <tr><td>信息流注册成本</td><td>8 ~ 35 元</td><td>超过 40 元先查落地页</td></tr>
+          <tr><td>搜索注册成本</td><td>5 ~ 20 元</td><td>意图强，最便宜的量</td></tr>
+          <tr><td>生成首条（激活）成本</td><td>25 ~ 80 元</td><td></td></tr>
+          <tr><td>付费成本</td><td>150 ~ 600 元</td><td>客单 99 元／月时上限约 240 元</td></tr>
+          <tr><td>注册 → 付费率</td><td>2% ~ 6%</td><td>低于 2% 查付费墙与定价</td></tr>
+          <tr><td>注册 → 生成首条</td><td>40% ~ 65%</td><td class="hl">低于 40% 是产品问题，不是投放问题</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mini">
+        <div><div class="k">CPM</div><div class="v">25 ~ 60</div><div class="n">B 端定向窄时 60~80 元</div></div>
+        <div><div class="k">CTR</div><div class="v">1.2 ~ 3.5%</div><div class="n">演示型素材可到 3%+</div></div>
+        <div><div class="k">CPC</div><div class="v">0.8 ~ 2.5</div><div class="n">元 / 次点击</div></div>
+        <div><div class="k">到达率</div><div class="v">80 ~ 90%</div><div class="n">跳外部网站是掉量主因</div></div>
+      </div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">四、消耗量级（这块最容易被问倒）</h4>
+      <table class="tbl">
+        <thead><tr><th>阶段</th><th>账户日耗</th><th>单计划日预算</th><th>判断</th></tr></thead>
+        <tbody>
+          <tr><td>冷启测试</td><td>500 ~ 2,000 元</td><td>目标成本 × 3</td><td>例：目标线索 150 元 → 单计划 450 元</td></tr>
+          <tr><td>跑通模型</td><td>3,000 ~ 8,000 元</td><td>目标成本 × 5 ~ 10</td><td>每天至少 20 个转化</td></tr>
+          <tr><td>正常放量</td><td>10,000 ~ 50,000 元</td><td>按系列复制</td><td>单次加预算 ≤ 30%</td></tr>
+          <tr><td>成熟期 B 端盘</td><td>30,000 ~ 100,000 元</td><td></td><td>月耗 90 ~ 300 万</td></tr>
+          <tr><td>行业头部 AIGC</td><td>月耗 100 ~ 500 万+</td><td></td><td>大厂级别投放</td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">五、预算推演示例</h4>
+      <div class="spec-note" style="margin-bottom:0">假设目标注册成本 25 元、日预算 5,000 元、客单 99 元／月 →</div>
+      <table class="tbl">
+        <thead><tr><th>环节</th><th>数值</th><th>依据</th></tr></thead>
+        <tbody>
+          <tr><td>日注册量</td><td>200 个</td><td>5,000 ÷ 25</td></tr>
+          <tr><td>生成首条</td><td>110 个</td><td>注册 × 55%</td></tr>
+          <tr><td>付费用户</td><td>8 个</td><td>注册 × 4%</td></tr>
+          <tr><td>日付费 GMV</td><td>792 元</td><td>8 × 99</td></tr>
+          <tr><td>日投放消耗</td><td>5,000 元</td><td></td></tr>
+          <tr><td>日盈亏</td><td class="hl">-4,208 元</td><td>首月纯 C 端订阅跑不正</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <div class="h">这个结论很重要</div>
+        <p>AI 工具类产品纯靠 C 端首月付费基本跑不正，必须三选一或组合：<b>①套餐前置</b>（客单提到 599~1,299）；<b>②拉长 LTV</b>（留存做到 6 个月以上，CAC 才回得来）；<b>③B 端补利润</b>（30% 预算跑线索，一条年付客户抵 100 个 C 端）。这也是我为什么主张一开始就双线并跑，而不是先烧 C 端再看。</p>
+      </div>
+    </div>
+
+    <!-- 短剧投放 -->
+    <div class="spec reveal">
+      <div class="spec-title">短剧投放：当下最热的流量形态</div>
+      <div class="spec-note">短剧是目前投放市场里素材消耗最快、迭代最狠的赛道，也是我重点跟的方向。对 AI 视频智能体来说它是双重机会：既是流量渠道，也是客户池。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:34px 0 4px;letter-spacing:.02em">一、先分清你在短剧生态里是哪种角色</h4>
+      <table class="tbl">
+        <thead><tr><th>角色</th><th>怎么赚钱</th><th>投放动作</th><th>核心考核</th></tr></thead>
+        <tbody>
+          <tr><td>出品方 / 版权方</td><td>用户充值解锁（IAP）</td><td>抖音、快手、腾讯买量投小程序短剧</td><td>首日 ROI ≥ 1.1、7 日 ROI</td></tr>
+          <tr><td>分销方</td><td>CPS 分账（拿推广链接）</td><td>剪切片投抖音、视频号、红果推广</td><td>点击转化率、分成 ROI</td></tr>
+          <tr><td>广告主</td><td>卖自己的产品</td><td>投红果/番茄的激励视频、插屏</td><td>CPA、激活、注册</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-note">三条路的出价逻辑完全不同：出品方抢首日回本，分销方赚流量差价，广告主买量触达人群。<b>先定位自己是哪一类，再谈方案</b>。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">二、关键认知：红果、番茄是媒体，不是广告后台</h4>
+      <table class="tbl">
+        <thead><tr><th>平台</th><th>归属</th><th>商业模式</th><th>你实际怎么用</th></tr></thead>
+        <tbody>
+          <tr><td>红果短剧</td><td>字节系</td><td>免费看剧 + 看广告解锁（IAA）</td><td>①当媒体买它的广告位；②做它的 CPS 分销</td></tr>
+          <tr><td>番茄短剧</td><td>字节系（番茄小说矩阵）</td><td>IAA + 会员</td><td>同上，流量更偏中年男性用户</td></tr>
+          <tr><td>抖音短剧小程序</td><td>字节系</td><td>单集付费解锁（IAP）</td><td>直接买量，赌首日 ROI</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-note">很多人会搞反：红果和番茄本身不提供投放后台，它们是<b>流量方</b>。要买它们的广告位，走巨量引擎 → 穿山甲联盟（激励视频 / 插屏 / 开屏）；要推它们的内容，走红果推广、番茄达人做 CPS 分销。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">三、三条可落地的投放路径</h4>
+      <div class="grid-3" style="margin-top:20px">
+        <div class="card">
+          <div class="idx">路径 01</div>
+          <h4>穿山甲联盟 · 广告主视角</h4>
+          <p>在巨量引擎开穿山甲版位，把开屏、激励视频、插屏投到红果/番茄用户身上，落地自己的官网或 App。</p>
+          <ul><li>考核：激活 / 注册 / 首充</li><li>优势：量大、CPM 低</li><li>劣势：用户意欲低，需强落地页</li></ul>
+        </div>
+        <div class="card">
+          <div class="idx">路径 02</div>
+          <h4>短剧小程序 · 出品方视角</h4>
+          <p>直接买量投抖音短剧小程序，用户付费解锁集数，赌首日 ROI 能否打正。</p>
+          <ul><li>考核：首日 ROI ≥ 1.1 才放量</li><li>关键：素材日更 10~30 条</li><li>风险：同质化严重，衰減极快</li></ul>
+        </div>
+        <div class="card">
+          <div class="idx">路径 03</div>
+          <h4>CPS 分销 · 轻资产视角</h4>
+          <p>拿红果推广 / 番茄达人推广链接，自己剪切片投抖音、视频号，按实际转化分成。</p>
+          <ul><li>优点：不用压剧、不赌首日</li><li>优点：可跨平台分发同一素材</li><li>要点：切片素材必须挂对链接</li></ul>
+        </div>
+      </div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">四、短剧素材的结构（比普通信息流狠得多）</h4>
+      <table class="tbl">
+        <thead><tr><th>时间节点</th><th>必须完成的事</th><th>失败信号</th></tr></thead>
+        <tbody>
+          <tr><td>0 ~ 3 秒</td><td>冲突或身份反转开场，不铺垫</td><td>3s 完播 &lt; 35% 直接废弃</td></tr>
+          <tr><td>3 ~ 8 秒</td><td>立人物 + 立矛盾（陆太太、赘婿、重生）</td><td>人物关系看不清就划走</td></tr>
+          <tr><td>8 ~ 20 秒</td><td>制造悬念断点，把高潮往后拖</td><td>爽点给太早 → 不需要付费</td></tr>
+          <tr><td>20 ~ 45 秒</td><td>给一个迷你爽点，再开新坑</td><td>中间平缓 → 完播崩</td></tr>
+          <tr><td>结尾</td><td>卡在最关键处 + 引导下集／下载</td><td>结尾太完整 → 不转化</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-note">短剧素材的生命周期通常只有 3~5 天，跑量素材一旦衰減必须当天补上新片。<b>比拼的不是创意，是产能和迭代速度</b>——而这正是 AI 生成素材能降维打击的地方。</div>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">五、短剧投放的指标与量级</h4>
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>经验区间</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>CPM</td><td>30 ~ 80 元</td><td>短剧赛道竞争最激烈的环节</td></tr>
+          <tr><td>3s 完播率</td><td>≥ 35%</td><td>低于 25% 不要继续投</td></tr>
+          <tr><td>完播率</td><td>15% ~ 30%</td><td>短剧素材比普通信息流高很多</td></tr>
+          <tr><td>点击 → 付费转化率</td><td>1.5% ~ 5%</td><td>小程序短剧口径</td></tr>
+          <tr><td>首充 CPA</td><td>20 ~ 60 元</td><td>客单 30~100 元不等</td></tr>
+          <tr><td>首日 ROI</td><td class="hl">1.1 ~ 1.4</td><td>首日回本是生命线，利润靠 7 日</td></tr>
+          <tr><td>单剧日耗</td><td>5,000 ~ 100,000 元</td><td>爆剧可到 50 万+/日</td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="font-size:14px;font-weight:500;margin:52px 0 4px;letter-spacing:.02em">六、怎么把这套能力用到 AI 视频智能体上</h4>
+      <table class="tbl">
+        <thead><tr><th>用法</th><th>具体怎么做</th><th>为什么有效</th></tr></thead>
+        <tbody>
+          <tr><td>客户池</td><td>定向短剧承制方、影视剪辑工作室、MCN</td><td>日均需几十条素材，是智能体的高付费意愿客户</td></tr>
+          <tr><td>素材形式</td><td>用短剧结构做智能体广告，替代硬广演示</td><td>剧情化演示完播高，留存比功能演示好 2~3 倍</td></tr>
+          <tr><td>低成本测向</td><td>先用 CPS 链接试题材，跑通了再上官网投放</td><td>几乎零试错成本找到能跑的人群与钩子</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <div class="h">合规红线（短剧赛道必看）</div>
+        <p>微短剧需按平台要求完成备案与内容审核；不得用「免费」实际引导付费的虚假表述；AI 生成的短剧内容必须标注；不能使用未授权 IP、明星脸、真人换脸。这一块审查越来越严，红线踩了就全盘停。</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:80px">
+      <div class="card reveal">
+        <div class="idx">平台 01</div>
+        <h4>抖音 · 主战场</h4>
+        <p>信息流 + 搜索 + 直播间三线并行，量最大、模型最成熟。</p>
+        <ul>
+          <li>搜索意图词优先：AI 视频生成 / AI 模特 / 服装视频</li>
+          <li>信息流跑「算账型」演示素材，按注册出价</li>
+          <li>直播间边播边生成，现场出片做信任</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">平台 02</div>
+        <h4>视频号 · 打 B 端老板</h4>
+        <p>工厂老板、批发商大量在微信生态，是 B 端线索的高密度池子。</p>
+        <ul>
+          <li>ADQ 直播间引流 + 朋友圈卡片</li>
+          <li>定向：公众号粉丝、企微客户、微信支付消费力</li>
+          <li>落地到加企微，24h 内出方案</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">平台 03</div>
+        <h4>小红书 · 种草与搜词</h4>
+        <p>中小商家与创作者聚集，「省模特费」的内容最容易起量。</p>
+        <ul>
+          <li>原生笔记 + 搜索占位双线</li>
+          <li>内容方向：成本对比、成片效果、教程</li>
+          <li>硬广慎投，先做自然口碑再放量</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card reveal">
+        <div class="idx">内容侧 01</div>
+        <h4>短视频素材三类打法</h4>
+        <ul>
+          <li><b>算账型</b>：传统拍摄 1,500 vs AI 9 块，转化最强</li>
+          <li><b>对比型</b>：同款衣服、同场景，实拍 vs 生成</li>
+          <li><b>教程型</b>：3 步出片，做信任与涨粉</li>
+          <li>结构：0~2s 抛结果 → 2~6s 算账 → 6~15s 演示 → 行动指令</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">内容侧 02</div>
+        <h4>直播间四个必做</h4>
+        <ul>
+          <li>每 20 分钟一次「现场生成」，观众给关键词当场出片</li>
+          <li>挂「注册送 10 条」钩子，把公域流量导进官网</li>
+          <li>每小时一次限时体验价，制造决策窗口</li>
+          <li>留人话术只围绕一件事：你店里那件衣服，我现在出片</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="longform reveal" style="margin-top:56px">
+      <h3>我为什么看好这个方向</h3>
+      <p>我自己每天在用 AI 做投流素材，很清楚老板们真正缺的不是「一个更炫的模型」，而是「能直接出可投素材、还便宜」。这个需求在服装、食品、本地生活这些类目里几乎是刚需。我的电商经验能判断什么样的素材真的能卖货，我的 AI 技能能把素材生产批量化——这两件事叠加，正好是这个岗位要的人。</p>
+    </div>
+    <div class="plat reveal">
+      <span>抖音信息流</span><span>巨量搜索</span><span>视频号 ADQ</span><span>小红书乘风</span><span>直播间引流</span><span>短视频挂载</span><span>官网落地页</span><span>转化回传</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 我的 Skill -->
+<section id="skill">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <span class="sec-title">我做的投放 Skill</span>
+      <span class="sec-sub">一套可复用的投放操盘系统<br>覆盖从测算到交付的全流程</span>
+    </div>
+
+    <div class="longform reveal">
+      <h3>它能替一个信息流岗位做什么</h3>
+      <p>大多数人做投放靠经验和感觉，我把它做成了系统：输入产品信息、毛利率、客单价、预算和目标渠道，它能直接产出<b>能落地执行</b>的方案——不是话术，是具体到「第几屏放什么、出价设多少、哪个渠道先开」。</p>
+      <p>它内置了抖音千川、小红书乘风、视频号、微信小店、信息流与联盟、海外 Google/Meta/TikTok 六套平台 SOP，以及保本 ROI 计算、单位经济测算、落地页转化优化、反作弊与止损判断。它的核心价值是：<span class="hl-mark">让投放决策从「我觉得」变成「数据说」</span>。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:52px">
+      <div class="card reveal">
+        <div class="idx">能力 01</div>
+        <h4>投放前：账先算清</h4>
+        <p>自动算保本 ROI、可承受 CPA、LTV/CAC 与回本周期，给出渠道预算配比。</p>
+        <ul><li>保本 ROI = 1 ÷ 毛利率</li><li>可承受 CPA = 客单价 × 毛利率</li><li>LTV/CAC ≥ 3 才建议规模化</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">能力 02</div>
+        <h4>投放中：计划能直接搭</h4>
+        <p>输出账户结构、广告组拆分、定向、出价、预算与 A/B 素材测试方案，附冷启动与放量节奏。</p>
+        <ul><li>冷启动 20~50 转化再切付费</li><li>单次调价 ≤ 10%~20%</li><li>放量 +20%~30%，禁一次翻倍</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">能力 03</div>
+        <h4>投放后：诊断与止损</h4>
+        <p>按「不消耗 / 有曝光无点击 / 有点击无转化 / 成本前低后高」逐层定位，给到具体动作。</p>
+        <ul><li>四维止损：钱、货、人、数</li><li>归因去重，避免平台抢功</li><li>止损同时给替代方案</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">能力 04</div>
+        <h4>素材：从拆解到批量生产</h4>
+        <p>爆款结构拆解、多平台素材改写、素材打分与迭代规范，一套 SOP 支撑每周稳定出片。</p>
+        <ul><li>跨平台素材对照改写</li><li>素材疲劳预警与替换节奏</li><li>AI 生成素材批量产出</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">能力 05</div>
+        <h4>落地页：转化率工程</h4>
+        <p>四类落地页逐屏结构、文案公式、CRO 优先级清单与 A/B 测试规范。</p>
+        <ul><li>首屏 3 秒讲清是什么、多少钱</li><li>加载 &lt; 2.5s，字段 ≤ 3</li><li>素材与首屏信息必须一致</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">能力 06</div>
+        <h4>交付：方案、周报与复盘</h4>
+        <p>商业体检、三页方案、上线前 12 项检查、周报与月复盘模板，让投放有据可查。</p>
+        <ul><li>立项交付包与排期</li><li>周度固定操盘节奏</li><li>复盘沉淀成可复用知识</li></ul>
+      </div>
+    </div>
+
+    <div class="quote reveal">投放做到最后，比的不是谁更会调出价，而是谁把「判断」沉淀成了「系统」。<br>我这套 Skill，就是我把自己 6 年的判断写成了可执行的东西。</div>
+  </div>
+</section>
+
+<!-- 05 素材能力 -->
+<section id="material">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <span class="sec-title">素材生产能力</span>
+      <span class="sec-sub">能自己出片，也追得上当下最热的带货玩法</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="idx">玩法 01</div>
+        <h4>外星人 / 科幻反差类</h4>
+        <p>用强反差的设定抓住前 3 秒：外星人测评地球产品、未来视角回看现在的生活。这类素材天然带停留，适合低客单快消与新奇品。</p>
+        <ul><li>钩子：设定冲突出现在第 1 秒</li><li>场景：科幻布景 + 产品做主角</li><li>适配：抖音、小红书、视频号</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">玩法 02</div>
+        <h4>古风 / 古代人穿越类</h4>
+        <p>古代人第一次见到现代产品，用「惊讶 + 体验」完成产品演示。剧情自带叙事张力，完播率普遍优于硬广。</p>
+        <ul><li>结构：误会 → 试用 → 真香反转</li><li>卖点藏进台词，不硬念参数</li><li>适配：服饰、食品、家居、美妆</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">玩法 03</div>
+        <h4>AI 短剧类带货</h4>
+        <p>追实时热点，用 AI 生成连续剧情承载卖点，单条素材可拆成系列。制作成本低、迭代快，适合测试期快速试方向。</p>
+        <ul><li>热点进场要快，48h 内出片</li><li>剧情服务于卖点，不为了爽而爽</li><li>合规：AI 生成需标注，不用真人肖像</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">玩法 04</div>
+        <h4>AI 商品图 / 模特替换</h4>
+        <p>用 AI 生成模特与场景，替代传统拍摄。服装类目可以直接把一件衣服铺到几十个场景里，边际成本趋近于零。</p>
+        <ul><li>款多量少时优势最大</li><li>保持面料质感与版型准确</li><li>与实拍混投，避免同质化疲劳</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="idx">玩法 05</div>
+        <h4>短剧切片 / 剧情化带货</h4>
+        <p>把产品卖点包进短剧结构：3 秒冲突开场、中段埋悬念、结尾卡断点。目前市场上消费最快、衰退也最快的素材形态。</p>
+        <ul><li>适配：红果 / 番茄 CPS 分发、抖音小程序短剧</li><li>要点：单剧日更 10~30 条，3 天不跑就换</li><li>优势：AI 生成能把产能拉到人工的 5 倍以上</li></ul>
+      </div>
+    </div>
+
+    <div class="longform reveal" style="margin-top:56px">
+      <h3>素材不是拍出来就行，要能被数据验证</h3>
+      <p>我会给每条素材建档案：钩子类型、卖点、时长、CTR、转化率、ROI。跑三天看 CTR，跑七天看转化。淘汰的标准不是「我觉得不好看」，而是「数据低于账户均值 30%」。这样素材生产就变成一个越来越准的循环，而不是每次重新赌。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 下一步 -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <span class="sec-title">我想做的事</span>
+      <span class="sec-sub">不止把这一份投放做好<br>而是把它变成一套能复制的系统</span>
+    </div>
+
+    <div class="tl reveal">
+      <div class="tl-item">
+        <div class="when">入职 0 ~ 30 天</div>
+        <h5>把账户从 0 跑通</h5>
+        <p>接好转化回传与埋点，跑出 50 个注册样本；三平台各测 3 套素材；建立日报与诊断节奏。目标是把每个环节的成本基线摸清楚。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">30 ~ 90 天</div>
+        <h5>跑出可复制的素材与投放模板</h5>
+        <p>沉淀高转化素材结构库，形成「素材 → 落地页 → 注册 → 付费」的标准链路；把三平台的预算配比与放量规则固化下来。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">90 天以后</div>
+        <h5>信息流各平台综合数据看板</h5>
+        <p>把抖音、视频号、小红书的数据汇总到一个看板：分渠道消耗、成本、转化、素材排名一屏看完，减少人工对表时间。这是我一直在做的方向，也是团队最需要的效率工具。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">长期</div>
+        <h5>AI 投放智能体</h5>
+        <p>用智能体接管重复工作：自动拉数、自动诊断异常、自动生成素材初稿与调价建议，人只做决策。目标不是替代投手，而是让一个人能管过去三个人的盘子。</p>
+      </div>
+    </div>
+
+    <div class="quote reveal">我相信 AI 不会取代投手，但会取代「只会机械操作后台」的投手。<br>我想做的是后面那种人。</div>
+  </div>
+</section>
+
+<!-- 07 经历 -->
+<section id="exp">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">07</span>
+      <span class="sec-title">经历与技能</span>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="idx">工作经历</div>
+        <h4>蜀中桃子姐 · 各平台电商运营</h4>
+        <p>负责多平台店铺运营与投放，熟悉货架电商、直播带货、短视频三大渠道的完整链路与协同打法。</p>
+        <div style="height:22px"></div>
+        <h4>服装类目 · 短视频素材 / 投流 / 主播</h4>
+        <p>以兼职身份完成服装类目短视频素材生产、投流与直播出镜，跑通从素材到成交的完整闭环。</p>
+      </div>
+      <div class="card reveal">
+        <div class="idx">技能栈</div>
+        <h4>投放</h4>
+        <p>千川、巨量搜索、小红书乘风、视频号 ADQ、微信小店、TikTok Ads；信息流、搜索、直播引流、短视频挂载；ROI 测算与归因回传。</p>
+        <div style="height:22px"></div>
+        <h4>素材与工具</h4>
+        <p>短视频策划拍摄剪辑、AI 生成素材与模特图；Codex / OpenClaw / Hermes / OpenCode；自制数据分析 MCP 与投放 Skill。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="big reveal">如果你在找一个<br>既能投、又能做素材、<br>还能把方法做成系统的人——</div>
+      <div class="meta reveal">
+        彭正茂<br>
+        信息流投放 / 电商运营<br>
+        成都 · 可到岗<br>
+        联系方式：（可补充）
+      </div>
+    </div>
+    <div class="disc">
+      说明：本页中「酸辣粉投放数据」为本人历史实操数据汇总。ROI 与 CPA 均为投流口径（投流 GMV ÷ 消耗），不含自然流量成交，口径从严。「AI 视频智能体投放方案」为岗位方向的推演与预估模型，非历史业绩，实际执行以真实账户数据为准，不承诺 ROI。<br>
+      页面设计：莫兰迪色系 · Apple 简约风排版 · 单文件 HTML，可直接浏览器打开或投屏演示。
+    </div>
+  </div>
+</footer>
+
+<script>
+// scroll reveal
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      // bars
+      e.target.querySelectorAll('.bar').forEach(b=>{b.style.transform='scaleY(1)'});
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// nav shadow
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',scrollY>20);
+},{passive:true});
+
+// 平滑跳转偏移
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-60,behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
